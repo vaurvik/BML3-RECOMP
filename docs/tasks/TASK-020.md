@@ -1,7 +1,7 @@
 # TASK-020: Examine first startup child call
 
 ## Status
-Pending
+Complete.
 
 ## Objective
 Investigate the direct target `0x00111d40` called from `0x00111f70`, without assuming its purpose.
@@ -30,15 +30,15 @@ No implementation, broad subsystem analysis or unsupported semantic naming.
 Cross-check addresses and raw instruction words; confirm original hashes and report tool warnings.
 
 ## Acceptance criteria
-- [ ] Function observations and evidence are recorded with confidence.
-- [ ] Memory-map limitations and uncertainties are explicit.
-- [ ] Original files remain unchanged and proprietary data is not staged.
+- [x] Function observations and evidence are recorded with confidence.
+- [x] Memory-map limitations and uncertainties are explicit.
+- [x] Original files remain unchanged and proprietary data is not staged.
 
 ## Findings
-Not started.
+Mapped the function and its two calls to 0x001090a0; independently checked call/store words. See [startup analysis](../STARTUP_ANALYSIS.md).
 
 ## Blockers
-None beyond dependencies; semantic identification may require additional evidence.
+Shared callee semantics and runtime behavior remain unknown; TASK-021 investigates.
 
 ## Commits
-None yet.
+See Git history for the commit containing this task.
