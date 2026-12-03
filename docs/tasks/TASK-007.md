@@ -1,7 +1,7 @@
 # TASK-007: Map entry point and initial flow
 
 ## Status
-Pending
+Complete.
 
 ## Objective
 Map entry point and initial flow.
@@ -30,15 +30,15 @@ docs/EXECUTABLE_ANALYSIS.md
 Cross-check entry point with headers and recorded references.
 
 ## Acceptance criteria
-- [ ] A limited evidence-backed flow and follow-up tasks are recorded.
-- [ ] Evidence, uncertainty, tool versions and follow-up work are recorded.
-- [ ] Original files remain unchanged and proprietary outputs are not staged.
+- [x] A limited evidence-backed flow and follow-up tasks are recorded.
+- [x] Evidence, uncertainty, tool versions and follow-up work are recorded.
+- [x] Original files remain unchanged and proprietary outputs are not staged.
 
 ## Findings
-Not started.
+Mapped ELF entry, bounded register initialization, loop, syscall sites and four encoded direct targets; see [analysis](../EXECUTABLE_ANALYSIS.md).
 
 ## Blockers
-None identified beyond dependencies.
+Ghidra reported a rom0 memory map conflict and an unreadable address elsewhere; callee roles and runtime behavior remain unverified.
 
 ## Commits
-None yet.
+See Git history for the commit containing this task.
