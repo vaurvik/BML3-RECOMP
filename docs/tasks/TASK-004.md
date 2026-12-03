@@ -1,7 +1,7 @@
 # TASK-004: Identify executable candidates
 
 ## Status
-Pending
+Complete.
 
 ## Objective
 Identify executable candidates.
@@ -30,15 +30,15 @@ docs/EXECUTABLE_ANALYSIS.md
 Cross-check candidate metadata with filesystem inventory.
 
 ## Acceptance criteria
-- [ ] Candidate list includes selection criteria and unresolved questions.
-- [ ] Evidence, uncertainty, tool versions and follow-up work are recorded.
-- [ ] Original files remain unchanged and proprietary outputs are not staged.
+- [x] Candidate list includes selection criteria and unresolved questions.
+- [x] Evidence, uncertainty, tool versions and follow-up work are recorded.
+- [x] Original files remain unchanged and proprietary outputs are not staged.
 
 ## Findings
-Not started.
+SYSTEM.CNF names SLPM_626.43 as BOOT2; BATTLES.ELF and 18 IRX files are additional candidates. See [candidate inventory](../EXECUTABLE_ANALYSIS.md).
 
 ## Blockers
-None identified beyond dependencies.
+None for inventory. Candidate formats and roles remain unknown.
 
 ## Commits
-None yet.
+See Git history for the commit containing this completed task.
