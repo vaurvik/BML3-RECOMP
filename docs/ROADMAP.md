@@ -1,10 +1,10 @@
 # Roadmap
 
-Current phase: **Phase 0 initialization**. Documentation and checksum baseline are established; REA connection is pending its separately approved setup. Next investigation requires user approval.
+Current phase: **Phase 1 disc analysis**. Documentation and checksum baseline are established; REA registration is installed; reconnect and provider configuration remain pending. TASK-001 is complete; TASK-002 is next.
 
 | Phase | Objective and tasks | Dependencies | Completion criteria |
 | --- | --- | --- | --- |
-| 0 Initialization | Preserve originals, record hashes, environment and docs; [TASK-016](tasks/TASK-016.md) connects REA | Setup approval for REA | Documentation validated, ignore rules verified, original hashes recorded; REA verified or blocker documented |
+| 0 Initialization | Preserve originals, record hashes, environment and docs; [TASK-016](tasks/TASK-016.md) connects REA | Codex reconnect for REA verification | Documentation validated, ignore rules verified, original hashes recorded; REA verified or blocker documented |
 | 1 Disc analysis | [TASK-001](tasks/TASK-001.md) descriptor, [002](tasks/TASK-002.md) filesystem, [003](tasks/TASK-003.md) extraction, [004](tasks/TASK-004.md) candidates | Initialization, then sequential dependencies | Reproducible validated inventory and evidence-backed candidates |
 | 2 Executable | [005](tasks/TASK-005.md) format, [006](tasks/TASK-006.md) tooling, [007](tasks/TASK-007.md) entry flow | Phase 1 candidates | Supported architecture and initial flow documented |
 | 3 Systems | [008](tasks/TASK-008.md) select one subsystem | Entry flow | Bounded evidence-backed follow-up tasks |
@@ -16,4 +16,4 @@ Current phase: **Phase 0 initialization**. Documentation and checksum baseline a
 | 9 Localization | [014](tasks/TASK-014.md) examine text | Resource evidence | Evidence-backed text and localization plan |
 | 10 Handheld | [015](tasks/TASK-015.md) plan measurements | First playable | Target-specific measurable plan |
 
-Later-phase tasks are provisional planning gates; split them as evidence permits. Blockers: REA unavailable in this session; appropriate disc and binary tools not found on PATH. Format, architecture and engine unknown. **Highest-priority next investigation:** TASK-001, after user approval. REA setup (TASK-016) is separately pending review and approval.
+Later-phase tasks are provisional planning gates; split them as evidence permits. Blockers: REA has not yet been discovered by this session and no analysis provider is configured; appropriate disc and binary tools not found on PATH. Filesystem, executable architecture and engine remain unknown. **Highest-priority next investigation:** TASK-002. REA verification (TASK-016) is separately pending a Codex reconnect.

@@ -1,7 +1,7 @@
 # TASK-016: Connect and verify REA MCP
 
 ## Status
-Pending
+In progress: registration installed; reconnect and verify Codex discovery.
 
 ## Objective
 Connect and verify REA MCP.
@@ -10,7 +10,7 @@ Connect and verify REA MCP.
 Phase 0; see the roadmap and initial analysis. Unknowns must remain explicit.
 
 ## Dependencies
-Concrete setup plan approved by user.
+Concrete setup plan approved by user on 2026-12-03.
 
 ## Scope
 Obtain and review setup dry run, configure Codex, restart or reconnect, and inspect exposed tools.
@@ -35,10 +35,10 @@ Verify registration and invoke an appropriate non-destructive capability if avai
 - [ ] Original files remain unchanged and proprietary outputs are not staged.
 
 ## Findings
-Not started.
+REA 7.0.0 setup reported configured_codex and installed_skill. A direct MCP initialize and tools/list returned 274 advertised tools; actual Codex session discovery and an analysis operation remain unverified. Setup reports no configured Ghidra, IDA, JADX, or Kuna provider. A subsequent doctor check reports Codex registration aligned and live server state unknown; the current session still exposes no REA tools.
 
 ## Blockers
-None identified beyond dependencies.
+Current session has not exposed REA; restart/reconnect Codex. Configure an appropriate analysis provider before provider-dependent work.
 
 ## Commits
 None yet.
