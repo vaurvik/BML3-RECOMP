@@ -27,6 +27,10 @@ Instruction coverage cannot responsibly be stated as a complete percentage from 
 
 The two tools use different discovery strategies; neither candidate count proves correctness or completeness. WSL cleared the temporary builds, generated units and logs after its session stopped, so the results above are recorded observations rather than preserved artifacts. The exact Linux checkout commits were not captured; repeat using pinned commits and an ignored persistent experiment directory. No generated game code or image is committed.
 
+## Subsequent pinned native boot experiment
+
+The earlier unpinned five-frame observation was reproduced with ps2-native-recomp at `157e1781de61c1b338986a8f6350024838c048f1` and persistent logs. A 120-frame capture showed a Hudson logo; a default longer run stopped at frame 359 on missing translated code, while the existing live translation option reached 600 frames. Vulkan used Mesa llvmpipe software rendering. See [native boot analysis](NATIVE_BOOT_ANALYSIS.md) for configuration, hashes, subsystem evidence, logs and limitations. These later observations supersede the earlier statement that no visible frame was demonstrated, but do not establish visual correctness or gameplay.
+
 ## Remaining gates and recommendation
 
 Prioritize a bounded ps2-native-recomp prototype with pinned upstream source: extend the bounded headless run, compare EE state and syscall behavior against an independent reference, then inspect VU/GS/DMA/IOP and disc/overlay handling for this exact game. In parallel keep Zmbor as an independently tested fallback and compare Ghidra-exported function boundaries before interpreting its unhandled events. A runtime that draws or boots is not automatically a correct native port. Resolve the Ghidra mapping caveats and preserve [TASK-024](tasks/TASK-024.md). No new recompiler or large-scale port is justified yet.

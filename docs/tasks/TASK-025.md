@@ -1,7 +1,7 @@
 # TASK-025: Validate native-recomp prototype
 
 ## Status
-Pending.
+Complete for the bounded experiment; independent comparison continues in TASK-029.
 
 ## Objective
 Validate native-recomp prototype.
@@ -30,15 +30,15 @@ docs/RECOMPILER_EVALUATION.md; ignored experiment logs
 Verify source and target hashes, deterministic configuration, exit status and reference comparison.
 
 ## Acceptance criteria
-- [ ] A reproducible bounded prototype and specific earliest divergence or documented blocker exist.
-- [ ] Evidence and limitations are documented.
-- [ ] Originals remain unchanged and proprietary outputs are not staged.
+- [x] A reproducible bounded prototype and specific earliest divergence or documented blocker exist.
+- [x] Evidence and limitations are documented.
+- [x] Originals remain unchanged and proprietary outputs are not staged.
 
 ## Findings
-Not started.
+The pinned build reproduced five frames, produced visible sampled captures at 120 frames and reached 600 using the framework's existing live translator. The default run halted on missing translated code at frame 359 despite exit 0. See [native boot analysis](../NATIVE_BOOT_ANALYSIS.md).
 
 ## Blockers
-No additional blockers identified; prior evaluation limitations still apply.
+Independent reference comparison has not been performed; no first behavioral divergence from real PS2 execution is established. Follow-up: [TASK-029](TASK-029.md).
 
 ## Commits
 See Git history.
