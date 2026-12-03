@@ -1,7 +1,7 @@
 # TASK-006: Configure executable analysis environment
 
 ## Status
-Blocked: suitable analysis environment and processor support not yet verified.
+Complete: R5900-aware standalone Ghidra import and project reopen verified; instruction coverage and memory-map conflict remain follow-up limitations.
 
 ## Objective
 Configure executable analysis environment.
@@ -30,15 +30,15 @@ docs/EXECUTABLE_ANALYSIS.md
 Reopen a local project and confirm architecture and input hash.
 
 ## Acceptance criteria
-- [ ] Tool versions, configuration and limitations are documented.
-- [ ] Evidence, uncertainty, tool versions and follow-up work are recorded.
-- [ ] Original files remain unchanged and proprietary outputs are not staged.
+- [x] Tool versions, configuration and limitations are documented.
+- [x] Evidence, uncertainty, tool versions and follow-up work are recorded.
+- [x] Original files remain unchanged and proprietary outputs are not staged.
 
 ## Findings
-REA 7.0.0 rejected Windows Ghidra for ELF, independent of whether it is installed. WSL is not installed. Standalone Windows Ghidra remains untested.
+Standalone Ghidra 12.2 and Corretto 25 successfully imported and reopened the ELF with Emotion Engine Reloaded v2.1.39 and r5900:LE:32:default; hash and entry matched. See [analysis](../EXECUTABLE_ANALYSIS.md).
 
 ## Blockers
-No configured native analysis provider supports this MIPS ELF in the current REA Windows session; Ghidra is not installed in checked locations. A standalone compatible analysis environment or supported REA host must be selected and validated.
+REA Windows adapter still rejects this ELF. Standalone Ghidra import reported a rom0 memory-block conflict; investigate its impact before relying on hardware references.
 
 ## Commits
-None yet.
+See Git history for the commit containing this task.

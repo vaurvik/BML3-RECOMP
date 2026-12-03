@@ -1,6 +1,6 @@
 # Roadmap
 
-Current phase: **Phase 2 executable analysis**. Documentation and checksum baseline are established; REA is connected; native provider configuration remains pending. TASK-001 through TASK-005 are complete; TASK-006 is blocked on tooling.
+Current phase: **Phase 2 executable analysis**. Documentation and checksum baseline are established; REA is connected; native provider configuration remains pending. TASK-001 through TASK-006 are complete; TASK-007 is in progress using standalone Ghidra.
 
 | Phase | Objective and tasks | Dependencies | Completion criteria |
 | --- | --- | --- | --- |
@@ -16,4 +16,4 @@ Current phase: **Phase 2 executable analysis**. Documentation and checksum basel
 | 9 Localization | [014](tasks/TASK-014.md) examine text | Resource evidence | Evidence-backed text and localization plan |
 | 10 Handheld | [015](tasks/TASK-015.md) plan measurements | First playable | Target-specific measurable plan |
 
-Later-phase tasks are provisional planning gates; split them as evidence permits. Blockers: no REA native analysis provider is configured; Windows REA Ghidra does not admit ELF and no native provider is configured. ISO 9660 and 32-bit little-endian MIPS ELF are identified; CPU extensions and engine remain unknown. TASK-009 was undertaken ahead of phase 3 because it depends only on the completed filesystem inventory and executable tooling is blocked. TASK-017 completed a bounded analysis of that candidate. **Highest-priority next task:** TASK-006, blocked pending suitable tooling.
+Later-phase tasks are provisional planning gates; split them as evidence permits. Blockers: REA Windows Ghidra does not admit ELF; standalone R5900 Ghidra is configured, but its rom0 import conflict and instruction coverage require assessment. ISO 9660 and 32-bit little-endian MIPS ELF are identified; CPU extensions and engine remain unknown. TASK-009 was undertaken ahead of phase 3 because it depends only on the completed filesystem inventory and executable tooling is blocked. TASK-017 completed a bounded analysis of that candidate. **Highest-priority next task:** TASK-007.
