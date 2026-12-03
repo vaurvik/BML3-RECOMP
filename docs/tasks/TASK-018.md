@@ -1,7 +1,7 @@
 # TASK-018: Investigate executable memory-map discrepancy
 
 ## Status
-Pending
+Complete.
 
 ## Objective
 Determine how the ELF's memory-only LOAD ranges and overlapping segment declarations relate to the current Ghidra project and its warning.
@@ -30,15 +30,15 @@ No claims about runtime loading without evidence; no original file modification 
 Compare program headers with Ghidra block ranges and check source and original SHA-256 hashes.
 
 ## Acceptance criteria
-- [ ] Declared and observed ranges, warning implications, and unresolved overlap semantics are recorded.
-- [ ] Any mapping experiment is isolated, reversible and validated.
-- [ ] Original files remain unchanged and proprietary data is not staged.
+- [x] Declared and observed ranges, warning implications, and unresolved overlap semantics are recorded.
+- [x] Any mapping experiment is isolated, reversible and validated.
+- [x] Original files remain unchanged and proprietary data is not staged.
 
 ## Findings
-Not started.
+Identified missing memory-only LOAD union and tool-generated rom0 overlap; tested an uninitialized union in a separate project. See [startup analysis](../STARTUP_ANALYSIS.md).
 
 ## Blockers
-None beyond dependencies.
+Runtime overlap/loading semantics, permissions and the decompiler warning remain unverified; the isolated experiment is not an accepted primary-project fix.
 
 ## Commits
-None yet.
+See Git history for the commit containing this task.
