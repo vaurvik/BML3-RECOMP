@@ -17,3 +17,12 @@
 - Decision: Keep implementation strategy provisional until format, architecture and dependencies are investigated.
 - Reasoning: Avoid building on unsupported assumptions.
 - Consequences: Later decisions require recorded evidence and validation; Rust and PC-first remain project preferences, not proof of feasibility.
+
+## DEC-003: Evaluate existing frameworks before choosing an implementation
+
+- Date: 2026-12-03
+- Context: The user prioritized reuse; a stripped R5900 ELF and EE synchronization service dependencies are established, while runtime mapping remains uncertain.
+- Alternatives: build a new recompiler immediately; adopt Zmbor immediately; evaluate existing frontends and runtimes against the actual ELF.
+- Decision: Provisionally prioritize a bounded `ps2-native-recomp` prototype, retaining Zmbor as a comparison and preserving TASK-024; no permanent runtime or language choice is made.
+- Reasoning: Its MIT-licensed C++ frontend emitted and compiled this ELF and reached a five-frame headless limit; no graphics or gameplay is established. Zmbor produced substantial unhandled-instruction diagnostics using heuristic boundaries.
+- Consequences: Validate both findings, source and dependency licenses, hardware behavior, and a comparison against a reference before adopting or distributing a framework. Rust remains available for isolated components through a deliberately designed C ABI.
