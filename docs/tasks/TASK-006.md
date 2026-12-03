@@ -1,7 +1,7 @@
 # TASK-006: Configure executable analysis environment
 
 ## Status
-Pending
+Blocked: suitable analysis environment and processor support not yet verified.
 
 ## Objective
 Configure executable analysis environment.
@@ -35,10 +35,10 @@ Reopen a local project and confirm architecture and input hash.
 - [ ] Original files remain unchanged and proprietary outputs are not staged.
 
 ## Findings
-Not started.
+REA 7.0.0 rejected Windows Ghidra for ELF, independent of whether it is installed. WSL is not installed. Standalone Windows Ghidra remains untested.
 
 ## Blockers
-None identified beyond dependencies.
+No configured native analysis provider supports this MIPS ELF in the current REA Windows session; Ghidra is not installed in checked locations. A standalone compatible analysis environment or supported REA host must be selected and validated.
 
 ## Commits
 None yet.
