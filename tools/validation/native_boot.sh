@@ -57,6 +57,13 @@ case "${1:-}" in
       trace_env+=("PS2_EE_LIVE=$cache" "PS2_EE_LIVE_BG=0" "PS2_EE_LIVE_JOBS=2" "PS2_EE_LIVE_VERBOSE=1")
       echo "PS2_EE_LIVE=$cache PS2_EE_LIVE_BG=0 PS2_EE_LIVE_JOBS=2 PS2_EE_LIVE_VERBOSE=1" >> "$run_dir/config.txt"
     fi
+    # Additional runner arguments follow the tag, e.g. --press 480:circle:15.
+    if (( $# > 4 )); then
+      printf 'extra_args=' >> "$run_dir/config.txt"
+      printf '%q ' "${@:5}" >> "$run_dir/config.txt"
+      printf '\n' >> "$run_dir/config.txt"
+      extra+=("${@:5}")
+    fi
     set +e
     (cd "$run_dir" && env "${trace_env[@]}" timeout --signal=TERM --kill-after=5s "${limit}s" "$build/ps2run" "$elf" --disc "$disc" --memcard "$run_dir/card.ps2" --frames "$frames" --trace-syscalls "${extra[@]}") > "$run_dir/run.log" 2>&1
     rc=$?
@@ -71,5 +78,5 @@ case "${1:-}" in
     if [[ "$rc" -ne 0 ]]; then exit "$rc"; fi
     [[ "$outcome" == frame_limit ]] || exit 3
     ;;
-  *) echo "Usage: bash $0 build | run FRAMES [TIMEOUT_SECONDS] [TAG]" >&2; exit 2 ;;
+  *) echo "Usage: bash $0 build | run FRAMES [TIMEOUT_SECONDS] [TAG] [RUNNER_ARGS...]" >&2; exit 2 ;;
 esac

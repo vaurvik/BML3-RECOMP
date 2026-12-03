@@ -51,3 +51,36 @@ The upstream headless default leaves on-demand EE translation disabled; the `liv
 The first **observed runtime stop** in the longer default run was the missing translated code at frame 359. Existing on-demand translation bypassed that stop in the bounded test. Five frames were simply too early to observe graphics; zero primitives there does not identify a renderer defect. No first divergence from real PS2 behavior has been established: a reference PCSX2 run and a suitable BIOS were not found in the locations checked, and neither visual output nor timing has been independently compared. Missing reference evidence is a validation blocker, not proof of a game defect.
 
 Next, use an independently configured reference with the same disc and saved checkpoints to compare startup events and images around frames 40–120 and the region around frame 359, accounting for boot and frame timing differences. Investigate the earliest reproducible mismatch before making a source change. Preserve [TASK-024](tasks/TASK-024.md).
+
+## Startup, input, and independent emulator follow-up
+
+An additional 1,800-frame no-input run (`runs/frames-1800-livecapture`) reached its frame limit with the same save-data prompt visible from sampled frames 420 through 1,800. A fresh blank private virtual card was used. The game asks whether to create save data; this is a user-interaction gate, not evidence of a CPU or renderer stall.
+
+The framework's existing `--press` option drives port 1 through its runtime pad latch. In a separate fresh-card run (`frames-1200-livecapture`), Circle at frame 480 changed the initial Yes/No prompt to a message saying the PS2 memory card was unformatted and asking whether to format it; the default selection was No. A further fresh-card run selected No at frame 560, then selected Yes on the subsequent 'start the game as is?' prompt using Up at frame 675 and Circle at 710. The game progressed to the Bomberman Land 3 title screen by sampled frame 1,020; `frames-2000-livecapture` reached the 2,000-frame limit with the title displayed. The image includes `PRESS START BUTTON`; the title screen is not itself a confirmed main menu. These experiments show a response to scripted Circle and Up input; they do not verify physical controllers or all control paths.
+
+Reproduction (fresh per-run cards and existing live cache; select a new frame count or experiment root if a directory already exists):
+
+```sh
+bash tools/validation/native_boot.sh run 1200 180 livecapture --press 480:circle:15 --trace-io
+bash tools/validation/native_boot.sh run 2000 210 livecapture --press 480:circle:15 --press 560:circle:15 --press 675:up:12 --press 710:circle:15 --trace-io
+bash tools/validation/native_boot.sh run 2400 240 livecapture --press 480:circle:15 --press 560:circle:15 --press 675:up:12 --press 710:circle:15 --press 1050:start:15 --trace-io
+bash tools/validation/native_boot.sh run 1600 180 livecapture --press 480:circle:15 --press 560:circle:15 --press 675:up:12 --press 710:circle:15 --press 1050:start:15 --press 1300:down:15
+```
+
+`livecapture` reuses `runs/frames-600-live/ee-live`; create that cache first with the `live` command above. `config.txt`, `run.log`, screenshots and the isolated virtual card are under each run directory. The runner emitted IOP loads for `SIO2MAN.IRX`, `PADMAN.IRX`, `MCMAN.IRX` and related modules. Source inspection shows `apply_presses()` sets the pad buttons before the frame's pad latch; the PS2SDK [libpad header](https://github.com/ps2dev/ps2sdk/blob/master/ee/rpc/pad/include/libpad.h) documents the general pad initialization, port and read APIs. This corroborates the kind of service involved, not the exact game's library implementation. Disc module paths and later title assets are observed; exact read-by-read fidelity is unproven.
+
+In the `frames-2400-livecapture` run, adding Start at frame 1,050 progressed from the title to the screen labeled トップメニュー (Top Menu), visible at sampled frame 1,200 and thereafter. The runtime reached the 2,400-frame limit with exit 0 and 11,797,463,073 EE cycles. At frame 1,140 live translation handled a further miss at `0x00220A60`. In the separate `frames-1600-livecapture` run, holding Down for 15 frames at frame 1,300 moved the selection from the first entry to the third, Battle Game, changing the preview and description; the no-Down control retained the first selection. The run reached its 1,600-frame limit. This demonstrates response to scripted input, not the number of physical key presses or complete input compatibility. No menu entry was launched in these tests.
+
+At `0x00220F40`, original ELF file offset `0x121240` contains bytes `f0 ff bd 27 00 00 bf ff d4 52 05 0c 7f 00 04 24`, inside a file-backed executable LOAD segment. In the cold live run the framework reported the miss at frame 359, selected the program segment, copied an image from guest memory, seeded the missed PC and candidate pointers, generated and compiled C++, loaded the shared library and resumed. Its log records 584 candidate pointers, 75,190 generated instructions and 88 files, with roughly 30.5 seconds waiting in this environment. The source's segment classification and this execution are evidence for how the framework handled the miss, not proof that all dynamically generated code has correct semantics. With live translation disabled the runtime stopped; it did not establish a reference-PS2 divergence.
+
+An independent emulator was tested without a PS2 BIOS: official [Play! 0.70](https://purei.org/downloads.php), reported commit `0bd77c19`, Linux AppImage SHA-256 `81568990056a2efb4bbdb267daa18278dd9494b79b8925da373d19a7bcf589ad`. [Play! documents](https://github.com/jpd002/Play-) its built-in high-level BIOS; it is an independent implementation, not a hardware-accuracy oracle. The same hashed ISO was loaded in an isolated Xvfb session with OpenGL; Play! displayed a Hudson animation, final logo and the same initial save-data question also seen in native captures. Session screenshots are wall-clock samples, not synchronized game frames; no pixel, timing, syscall or behavioral equivalence has been established. PCSX2 and a user-dumped PS2 BIOS are unavailable, so that comparison remains pending. No unauthorized BIOS was downloaded or used.
+
+Play! artifacts and per-session configuration are under `/home/vaurvik/bml3-native-boot/reference-play`. After extracting the official AppImage and installing Xvfb and ImageMagick, the bounded capture used:
+
+```sh
+xvfb-run -a python3 tools/validation/play_reference.py \
+  ~/bml3-native-boot/reference-play/squashfs-root/AppRun extracted/disc-view.iso \
+  ~/bml3-native-boot/reference-play/session-1
+```
+
+The script requests screenshots at 10, 25 and 40 seconds, terminates the emulator after capture, uses isolated config/data directories, and records the disc hash. A second run uses `--seconds 60 100 140`; at 140 seconds it shows the initial save-data question. These unsynchronized captures cannot identify the earliest fidelity divergence. The earliest confirmed native-only stop remains the default build's missing-code stop; enabling live translation bypasses it.

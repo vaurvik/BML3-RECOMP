@@ -1,7 +1,7 @@
 # TASK-029: Compare native boot with an independent reference
 
 ## Status
-Pending.
+In progress: preliminary independent Play! checkpoints captured; aligned comparison and PCSX2 remain pending.
 
 ## Objective
 Identify the earliest reproducible mismatch between the pinned native prototype and an independent PS2 reference.
@@ -17,3 +17,6 @@ Configure a suitable independent reference using the same legally obtained game 
 - [ ] Capture comparable bounded checkpoints and identify the earliest supported difference, or document a specific reference blocker.
 - [ ] Propose the smallest testable follow-up; do not make speculative game-specific changes.
 - [ ] Preserve original and extracted proprietary data outside Git.
+
+## Findings and blocker
+Play! 0.70, using its built-in HLE BIOS and the same extracted disc, displayed the Hudson logo sequence and initial save-data prompt, also seen in the native experiment. The captures are not frame-aligned and do not establish visual, timing or behavior accuracy. PCSX2 and a user-dumped PS2 BIOS are unavailable; the user requested that work continue without them. See [native boot analysis](../NATIVE_BOOT_ANALYSIS.md) for versions, paths and commands.
