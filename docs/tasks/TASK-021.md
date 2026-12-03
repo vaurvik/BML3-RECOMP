@@ -1,7 +1,7 @@
 # TASK-021: Investigate shared startup callee
 
 ## Status
-Pending
+Complete.
 
 ## Objective
 Investigate function `0x001090a0`, called twice from `0x00111d40`, without assuming its purpose.
@@ -30,15 +30,15 @@ No game implementation, unsupported names, broad subsystem analysis or unverifie
 Independently decode key instruction words and verify original source hashes.
 
 ## Acceptance criteria
-- [ ] Function evidence, callers and relevant references are recorded.
-- [ ] Limitations and uncertainty remain explicit.
-- [ ] Original files remain unchanged and proprietary data is not staged.
+- [x] Function evidence, callers and relevant references are recorded.
+- [x] Limitations and uncertainty remain explicit.
+- [x] Original files remain unchanged and proprietary data is not staged.
 
 ## Findings
-Not started.
+A 4-instruction syscall wrapper matches the extension CreateSema pattern; semantics are a hypothesis. See [startup analysis](../STARTUP_ANALYSIS.md).
 
 ## Blockers
-None beyond dependencies; semantic identification may remain inconclusive.
+Independent syscall semantics and runtime behavior are unverified.
 
 ## Commits
-None yet.
+See Git history for the commit containing this task.
