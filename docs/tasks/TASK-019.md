@@ -1,7 +1,7 @@
 # TASK-019: Examine first startup callee
 
 ## Status
-Pending
+Complete.
 
 ## Objective
 Inspect the direct call from `0x00100198` to `0x00111f68` and identify only evidence-backed behavior.
@@ -30,15 +30,15 @@ No implementation, invented names, broad subsystem analysis, or assumptions abou
 Cross-check key direct targets with raw instruction words; preserve source hashes and compare relevant map-dependent results.
 
 ## Acceptance criteria
-- [ ] Bounded evidence-backed function notes and uncertainties exist.
-- [ ] Map limitations and tool warnings are reported.
-- [ ] Original files remain unchanged and proprietary data is not staged.
+- [x] Bounded evidence-backed function notes and uncertainties exist.
+- [x] Map limitations and tool warnings are reported.
+- [x] Original files remain unchanged and proprietary data is not staged.
 
 ## Findings
-Not started.
+Recorded five JAL targets and a J target, verified from source words; compared the same 60 code bytes in both projects. See [startup analysis](../STARTUP_ANALYSIS.md).
 
 ## Blockers
-None beyond dependencies; analysis may remain inconclusive.
+Semantics and map-dependent decompilation remain unverified; experimental project has no autoanalysis.
 
 ## Commits
-None yet.
+See Git history for the commit containing this task.
