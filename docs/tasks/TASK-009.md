@@ -1,7 +1,7 @@
 # TASK-009: Identify one resource container
 
 ## Status
-Pending
+Complete.
 
 ## Objective
 Identify one resource container.
@@ -30,15 +30,15 @@ docs/RESOURCE_ANALYSIS.md
 Corroborate boundaries and signatures against source bytes.
 
 ## Acceptance criteria
-- [ ] One candidate is documented or blocked with evidence.
-- [ ] Evidence, uncertainty, tool versions and follow-up work are recorded.
-- [ ] Original files remain unchanged and proprietary outputs are not staged.
+- [x] One candidate is documented or blocked with evidence.
+- [x] Evidence, uncertainty, tool versions and follow-up work are recorded.
+- [x] Original files remain unchanged and proprietary outputs are not staged.
 
 ## Findings
-Not started.
+One small MRG candidate has an MGFD0131 prefix; fields and structure remain unknown. REA rejected the file as unsupported. See [resource analysis](../RESOURCE_ANALYSIS.md).
 
 ## Blockers
-None identified beyond dependencies.
+No REA support for this file format; structure investigation continues as TASK-017.
 
 ## Commits
-None yet.
+See Git history for the commit containing this completed task.

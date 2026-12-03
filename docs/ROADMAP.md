@@ -8,7 +8,7 @@ Current phase: **Phase 2 executable analysis**. Documentation and checksum basel
 | 1 Disc analysis | [TASK-001](tasks/TASK-001.md) descriptor, [002](tasks/TASK-002.md) filesystem, [003](tasks/TASK-003.md) extraction, [004](tasks/TASK-004.md) candidates | Initialization, then sequential dependencies | Reproducible validated inventory and evidence-backed candidates |
 | 2 Executable | [005](tasks/TASK-005.md) format, [006](tasks/TASK-006.md) tooling, [007](tasks/TASK-007.md) entry flow | Phase 1 candidates | Supported architecture and initial flow documented |
 | 3 Systems | [008](tasks/TASK-008.md) select one subsystem | Entry flow | Bounded evidence-backed follow-up tasks |
-| 4 Resources | [009](tasks/TASK-009.md) investigate one container | Filesystem inventory | Reproducible observations and follow-ups |
+| 4 Resources | [009](tasks/TASK-009.md) investigate one candidate; [017](tasks/TASK-017.md) examine its structure | Filesystem inventory | Reproducible observations and follow-ups |
 | 5 Strategy | [010](tasks/TASK-010.md) compare approaches | Executable and subsystem evidence | Reviewable decision |
 | 6 Runtime | [011](tasks/TASK-011.md) plan first slice | Strategy | Testable implementation tasks |
 | 7 Playable | [012](tasks/TASK-012.md) define milestone | Runtime slice | Observable milestone and dependencies |
@@ -16,4 +16,4 @@ Current phase: **Phase 2 executable analysis**. Documentation and checksum basel
 | 9 Localization | [014](tasks/TASK-014.md) examine text | Resource evidence | Evidence-backed text and localization plan |
 | 10 Handheld | [015](tasks/TASK-015.md) plan measurements | First playable | Target-specific measurable plan |
 
-Later-phase tasks are provisional planning gates; split them as evidence permits. Blockers: no REA native analysis provider is configured; Windows REA Ghidra does not admit ELF and no native provider is configured. ISO 9660 and 32-bit little-endian MIPS ELF are identified; CPU extensions and engine remain unknown. **Highest-priority unblocked investigation:** TASK-009.
+Later-phase tasks are provisional planning gates; split them as evidence permits. Blockers: no REA native analysis provider is configured; Windows REA Ghidra does not admit ELF and no native provider is configured. ISO 9660 and 32-bit little-endian MIPS ELF are identified; CPU extensions and engine remain unknown. TASK-009 was undertaken ahead of phase 3 because it depends only on the completed filesystem inventory and executable tooling is blocked. **Highest-priority unblocked investigation:** TASK-017.
