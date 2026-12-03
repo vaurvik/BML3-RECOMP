@@ -1,7 +1,7 @@
 # TASK-023: Investigate startup value consumers
 
 ## Status
-Pending
+Complete.
 
 ## Objective
 Investigate the wrappers at `0x001090e0` and `0x001090c0` reached by the two identified users of `0x002b1390`.
@@ -30,15 +30,15 @@ No runtime execution, implementation or unverified subsystem claims.
 Cross-check words and original hashes; distinguish original symbols from tool labels.
 
 ## Acceptance criteria
-- [ ] Both wrappers and relevant evidence are documented.
-- [ ] Hypotheses and analysis limitations are explicit.
-- [ ] Original files remain unchanged and proprietary data is not staged.
+- [x] Both wrappers and relevant evidence are documented.
+- [x] Hypotheses and analysis limitations are explicit.
+- [x] Original files remain unchanged and proprietary data is not staged.
 
 ## Findings
-Not started.
+Verified the syscall stubs, independent PS2SDK service identities, bounded caller/callee edges and memory-map comparison; see [startup analysis](../STARTUP_ANALYSIS.md).
 
 ## Blockers
-None beyond dependencies.
+Kernel execution, the exact guarded subsystem, and runtime mapping and overlay semantics remain unverified.
 
 ## Commits
-None yet.
+See Git history for the commit containing this task.
