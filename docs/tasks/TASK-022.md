@@ -1,7 +1,7 @@
 # TASK-022: Investigate startup stored values
 
 ## Status
-Pending
+Complete.
 
 ## Objective
 Investigate references to `0x002b1390` and `0x002b1394`, where startup stores the results of two calls to the syscall wrapper at `0x001090a0`.
@@ -30,15 +30,15 @@ No implementation, runtime execution, assumptions about semaphore semantics, or 
 Cross-check references against instructions and verify original file hashes.
 
 ## Acceptance criteria
-- [ ] Direct-reference coverage and representative uses are documented.
-- [ ] Uncertainty and memory-map limitations are explicit.
-- [ ] Original files remain unchanged and proprietary data is not staged.
+- [x] Direct-reference coverage and representative uses are documented.
+- [x] Uncertainty and memory-map limitations are explicit.
+- [x] Original files remain unchanged and proprietary data is not staged.
 
 ## Findings
-Not started.
+Ghidra reports two direct reads and one write for 0x002b1390, and one write for 0x002b1394; representative encoded references were checked. See [startup analysis](../STARTUP_ANALYSIS.md).
 
 ## Blockers
-None beyond dependencies; missing or indirect references are not proof of absence.
+Indirect or undiscovered uses and syscall semantics remain unknown.
 
 ## Commits
-None yet.
+See Git history for the commit containing this task.
