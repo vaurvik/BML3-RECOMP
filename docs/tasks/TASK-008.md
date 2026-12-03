@@ -1,7 +1,7 @@
 # TASK-008: Select first subsystem for investigation
 
 ## Status
-Pending
+Complete.
 
 ## Objective
 Select first subsystem for investigation.
@@ -30,15 +30,15 @@ docs/GAME_ANALYSIS.md; docs/tasks/
 Check that all claims have references and dependencies.
 
 ## Acceptance criteria
-- [ ] A scoped, verifiable subsystem task is defined.
-- [ ] Evidence, uncertainty, tool versions and follow-up work are recorded.
-- [ ] Original files remain unchanged and proprietary outputs are not staged.
+- [x] A scoped, verifiable subsystem task is defined.
+- [x] Evidence, uncertainty, tool versions and follow-up work are recorded.
+- [x] Original files remain unchanged and proprietary outputs are not staged.
 
 ## Findings
-Not started.
+Selected boot initialization as the bounded subsystem; TASK-018 addresses a memory-map discrepancy before deeper interpretation. See [startup analysis](../STARTUP_ANALYSIS.md).
 
 ## Blockers
-None identified beyond dependencies.
+Memory-only ELF ranges are missing from the current Ghidra memory listing; TASK-018 investigates.
 
 ## Commits
-None yet.
+See Git history for the commit containing this task.
