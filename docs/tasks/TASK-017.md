@@ -1,7 +1,7 @@
 # TASK-017: Investigate MGFD candidate structure
 
 ## Status
-Pending
+Complete.
 
 ## Objective
 Determine whether the selected MGFD-prefixed candidate contains identifiable entries and validate any inferred boundaries.
@@ -30,15 +30,15 @@ No bulk extraction, format assumptions, or proprietary asset publication.
 Cross-check proposed offsets and lengths against bytes and file size; verify the original hashes.
 
 ## Acceptance criteria
-- [ ] Supported structure or a concrete blocker is recorded with offsets.
-- [ ] Alternative interpretations and uncertainty are explicit.
-- [ ] Original files remain unchanged and proprietary data is not staged.
+- [x] Supported structure or a concrete blocker is recorded with offsets.
+- [x] Alternative interpretations and uncertainty are explicit.
+- [x] Original files remain unchanged and proprietary data is not staged.
 
 ## Findings
-Not started.
+Ten 32-byte candidate records describe contiguous bounded TIM2-prefixed ranges; offsets and sizes independently corroborated. See [resource analysis](../RESOURCE_ANALYSIS.md).
 
 ## Blockers
-None beyond dependencies.
+Generalization to other MRG files and payload semantics remain open.
 
 ## Commits
-None yet.
+See Git history for the commit containing this task.
