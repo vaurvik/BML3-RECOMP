@@ -1,0 +1,26 @@
+# Original and extracted proprietary material
+/original/
+/extracted/
+# Binary disc images and common proprietary executable/container formats
+*.bin
+*.cue
+*.iso
+*.img
+*.elf
+# Generated analysis workspaces and output
+/analysis/ghidra/
+/analysis/generated/
+*.gpr
+*.rep/
+# Build artifacts and caches
+**/target/
+**/build/
+**/dist/
+**/__pycache__/
+*.pyc
+*.tmp
+*.temp
+*.log
+*.bak
+.DS_Store
+Thumbs.db
