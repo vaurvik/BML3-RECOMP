@@ -1,7 +1,7 @@
 # TASK-003: Extract and inventory filesystem
 
 ## Status
-Pending
+Complete.
 
 ## Objective
 Extract and inventory filesystem.
@@ -30,15 +30,15 @@ docs/DISC_ANALYSIS.md; project-owned extraction scripts if needed
 Verify extraction against independent listings and original checksums; test Git ignore.
 
 ## Acceptance criteria
-- [ ] Reproducible inventory and extraction validation are documented.
-- [ ] Evidence, uncertainty, tool versions and follow-up work are recorded.
-- [ ] Original files remain unchanged and proprietary outputs are not staged.
+- [x] Reproducible inventory and extraction validation are documented.
+- [x] Evidence, uncertainty, tool versions and follow-up work are recorded.
+- [x] Original files remain unchanged and proprietary outputs are not staged.
 
 ## Findings
-Not started.
+Converted 290720 checked Form 1 sectors to a local ISO view; bsdtar and pycdlib agreed on 136 paths; all 127 extracted files matched independent pycdlib SHA-256 and size. See [disc analysis](../DISC_ANALYSIS.md).
 
 ## Blockers
-None identified beyond dependencies.
+None for this task. Raw sector EDC/ECC and full original disc fidelity were not checked.
 
 ## Commits
-None yet.
+See Git history for the commit containing this completed task.

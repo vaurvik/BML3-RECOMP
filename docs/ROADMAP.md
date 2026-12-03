@@ -1,6 +1,6 @@
 # Roadmap
 
-Current phase: **Phase 1 disc analysis**. Documentation and checksum baseline are established; REA is connected; native provider configuration remains pending. TASK-001 and TASK-002 are complete; TASK-003 is next.
+Current phase: **Phase 1 disc analysis**. Documentation and checksum baseline are established; REA is connected; native provider configuration remains pending. TASK-001 through TASK-003 are complete; TASK-004 is next.
 
 | Phase | Objective and tasks | Dependencies | Completion criteria |
 | --- | --- | --- | --- |
@@ -16,4 +16,4 @@ Current phase: **Phase 1 disc analysis**. Documentation and checksum baseline ar
 | 9 Localization | [014](tasks/TASK-014.md) examine text | Resource evidence | Evidence-backed text and localization plan |
 | 10 Handheld | [015](tasks/TASK-015.md) plan measurements | First playable | Target-specific measurable plan |
 
-Later-phase tasks are provisional planning gates; split them as evidence permits. Blockers: no REA native analysis provider is configured; appropriate disc and binary tools not found on PATH. ISO 9660 descriptors are identified; executable architecture and engine remain unknown. **Highest-priority next investigation:** TASK-003.
+Later-phase tasks are provisional planning gates; split them as evidence permits. Blockers: no REA native analysis provider is configured; binary analysis provider remains unavailable. ISO 9660 descriptors are identified; executable architecture and engine remain unknown. **Highest-priority next investigation:** TASK-004.
