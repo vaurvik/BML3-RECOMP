@@ -1,7 +1,7 @@
 # TASK-016: Connect and verify REA MCP
 
 ## Status
-In progress: registration installed; reconnect and verify Codex discovery.
+Complete: connected REA MCP verified through Codex.
 
 ## Objective
 Connect and verify REA MCP.
@@ -30,15 +30,15 @@ docs/INITIAL_ANALYSIS.md; docs/STATUS.md
 Verify registration and invoke an appropriate non-destructive capability if available.
 
 ## Acceptance criteria
-- [ ] REA connection and observed capabilities are verified, or exact blocker is recorded.
-- [ ] Evidence, uncertainty, tool versions and follow-up work are recorded.
-- [ ] Original files remain unchanged and proprietary outputs are not staged.
+- [x] REA connection and observed capabilities are verified, or exact blocker is recorded.
+- [x] Evidence, uncertainty, tool versions and follow-up work are recorded.
+- [x] Original files remain unchanged and proprietary outputs are not staged.
 
 ## Findings
-REA 7.0.0 setup reported configured_codex and installed_skill. A direct MCP initialize and tools/list returned 274 advertised tools; actual Codex session discovery and an analysis operation remain unverified. Setup reports no configured Ghidra, IDA, JADX, or Kuna provider. A subsequent doctor check reports Codex registration aligned and live server state unknown; the current session still exposes no REA tools.
+REA 7.0.0 setup reported configured_codex and installed_skill. A direct MCP initialize and tools/list returned 274 advertised tools; actual Codex session discovery and an analysis operation remain unverified. Setup reports no configured Ghidra, IDA, JADX, or Kuna provider. After reconnect, Codex successfully invoked binary_session, which returned REA 7.0.0, 274 catalog tools and available built-in artifact and managed inspection capabilities. Native analysis providers are not configured.
 
 ## Blockers
-Current session has not exposed REA; restart/reconnect Codex. Configure an appropriate analysis provider before provider-dependent work.
+None for connection verification. Configure an appropriate analysis provider before provider-dependent work.
 
 ## Commits
-None yet.
+See Git history for the commit containing this verification.
