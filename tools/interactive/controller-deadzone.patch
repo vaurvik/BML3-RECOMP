@@ -1,0 +1,35 @@
+diff --git a/host/stick_map.hpp b/host/stick_map.hpp
+index 050d756..b51ee3f 100644
+--- a/host/stick_map.hpp
++++ b/host/stick_map.hpp
+@@ -16,7 +16,30 @@ namespace stick_map {
+ // on a full push) then never sees a full push on a diagonal. So the push is stretched from the circle to the square: the same
+ // direction, and the longer of the two axes takes the length of the whole push. A push along one axis is not changed, and a push
+ // that is already in a corner stays there.
++// Radial dead zone in SDL axis units (0..32767); zero preserves the upstream mapping.
++// Invalid settings fall back to zero. This is host input policy, not game logic.
++inline int deadzone() {
++    static const int value = [] {
++        const char *text = std::getenv("PS2_PAD_DEADZONE");
++        if (!text || !*text) return 0;
++        char *end = nullptr;
++        const long parsed = std::strtol(text, &end, 10);
++        return end && !*end && parsed >= 0 && parsed <= 32767 ? static_cast<int>(parsed) : 0;
++    }();
++    return value;
++}
++
+ inline void to_bytes(int vx, int vy, std::uint8_t &x, std::uint8_t &y) {
++    const int d = deadzone();
++    if (d) {
++        const double length = std::hypot(static_cast<double>(vx), static_cast<double>(vy));
++        if (length <= d) { vx = 0; vy = 0; }
++        else {
++            const double scaled = (std::min(length, 32768.0) - d) * 32768.0 / (32768.0 - d);
++            vx = static_cast<int>(std::lround(vx * scaled / length));
++            vy = static_cast<int>(std::lround(vy * scaled / length));
++        }
++    }
+     const int m = std::max(std::abs(vx), std::abs(vy));
+     const double scale = m ? std::min(std::hypot(static_cast<double>(vx), static_cast<double>(vy)), 32768.0) / m : 1.0;
+     const auto byte = [scale](int v) {
