@@ -31,3 +31,5 @@ Windows installation instructions are tracked in [TASK-036](tasks/TASK-036.md) a
 The earlier localization priority was to trace an on-screen label or a bounded consumer of `MSG.MGC`. Preserve the existing AOT launcher and Japanese behavior; the F1 language choice remains pending until a reusable translation path works.
 
 A submenu description is now traced to a glyph-index resource and an isolated diagnostic build renders a short English replacement. The next priority is a stable, reversible resource-level implementation with Japanese fallback and layout checks; the frame-specific diagnostic is not a product hook. The F1 choice and the separate `MSG.MGC` reader remain pending.
+
+Current localization priority: [TASK-039](tasks/TASK-039.md) evaluates the existing English patch before further independent resource work. Test its modified ELF and overlays only in a separate AOT build, verify asset permissions, and resolve cross-language save-state behavior before exposing an F1 switch. Preserve TASK-024 and the existing `main` milestone.
