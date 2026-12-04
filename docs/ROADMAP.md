@@ -33,3 +33,7 @@ The earlier localization priority was to trace an on-screen label or a bounded c
 A submenu description is now traced to a glyph-index resource and an isolated diagnostic build renders a short English replacement. The next priority is a stable, reversible resource-level implementation with Japanese fallback and layout checks; the frame-specific diagnostic is not a product hook. The F1 choice and the separate `MSG.MGC` reader remain pending.
 
 Current localization priority: [TASK-039](tasks/TASK-039.md) evaluates the existing English patch before further independent resource work. Test its modified ELF and overlays only in a separate AOT build, verify asset permissions, and resolve cross-language save-state behavior before exposing an F1 switch. Preserve TASK-024 and the existing `main` milestone.
+
+[TASK-040](tasks/TASK-040.md) demonstrates a separate English AOT boot/menu variant. Next assess English-specific AOT coverage, secondary-program startup, actual overlay execution and language-bound state compatibility before considering a restart-based selector; retain independent permissions and asset requirements for each language.
+
+The initial English lag was traced to synchronous EE compilation and materially reduced on the bounded startup/menu path by generating a broader patched-ELF AOT build. Continue measuring later English scenes, VU caches and secondary executables without reusing Japanese compiled cache binaries.
