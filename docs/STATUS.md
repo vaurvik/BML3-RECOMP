@@ -25,3 +25,5 @@ Updated: 2026-12-03.
 - [TASK-035](tasks/TASK-035.md): an experimental Windows build seeded with 197 observed main-program addresses had zero EE misses from empty EE caches in bounded startup and restored ship tests; cold original controls had 26 and 30 misses. Four ship captures matched byte-for-byte. A separate manual AOT launcher is available with an isolated card and caches; full-game, physical-input and modified-code correctness remain unverified. See [AOT analysis](AOT_COMPILATION.md).
 
 - Alpha 1.0.0 candidate: the user reports the AOT mode is running perfectly in their manual playtest. This is qualitative feedback, not a full-game compatibility or independent accuracy certification. The reproducible source milestone is committed; local game-derived builds and assets are excluded from Git. Continue development on `dev`.
+
+- [TASK-036](tasks/TASK-036.md): added a Windows AOT installation guide and verified the disc conversion, executable extraction, and a separate WSL build and 500-frame Windows run. The build reused locally available dependencies; fresh downloads were not retested.

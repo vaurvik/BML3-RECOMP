@@ -25,3 +25,5 @@ Current priority: reduce first-visit compilation stalls through evidence-backed 
 Current prioritized path: validate the optional broad AOT build and investigate safe runtime guards and reproducible overlay/VU capture before making it the default; unknown code retains live fallback. TASK-031 remains paused; TASK-024 and `0x0011d8d8` remain pending.
 
 The user considers the successful manual AOT playtest an Alpha 1.0.0 candidate. Preserve this milestone on `main` and continue development on `dev`; verify broader gameplay, controller behavior, modified-code guards and independent reference accuracy before claiming full compatibility.
+
+Windows installation instructions are tracked in [TASK-036](tasks/TASK-036.md) and [INSTALL.md](../INSTALL.md).
