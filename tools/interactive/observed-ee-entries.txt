@@ -1,0 +1,10 @@
+# EE entry points observed blocking the user's manual session on 2026-12-03.
+# These are experimental build seeds, not evidence of complete code coverage.
+0x00187F14
+0x0018C3B0
+0x0019269C
+0x001925E0
+0x001925A0
+0x00192694
+0x001925C8
+0x001925D0
