@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Experimental local-only Windows build. The output contains game-derived code.
 set -euo pipefail
-if [ "$#" -ne 2 ]; then
-  echo "Usage: $0 /absolute/path/to/SLPM_626.43 /absolute/new/output-directory" >&2
+if [ "$#" -lt 2 ] || [ "$#" -gt 3 ]; then
+  echo "Usage: $0 /absolute/path/to/SLPM_626.43 /absolute/new/output-directory [entries.txt]" >&2
   exit 2
 fi
 elf=$(realpath "$1")
@@ -16,7 +16,8 @@ expected_revision=157e1781de61c1b338986a8f6350024838c048f1
 [ ! -e "$out" ] || { echo 'Output already exists; choose a new directory' >&2; exit 1; }
 mkdir -p "$out/generated"
 out=$(realpath "$out")
-cp "$repo/tools/interactive/observed-ee-entries.txt" "$out/entries.txt"
+entries=${3:-"$repo/tools/interactive/observed-main-ee-entries.txt"}
+cp "$entries" "$out/entries.txt"
 /usr/bin/time -v "$root/build/eerecomp" "$elf" --entries "$out/entries.txt" --out "$out/generated" > "$out/translate.log" 2>&1
 cmake -S "$root/framework-input" -B "$out/build" -G Ninja \
   -DCMAKE_TOOLCHAIN_FILE="$root/framework-input/cmake/mingw-cross.cmake" \

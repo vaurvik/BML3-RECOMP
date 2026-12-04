@@ -37,7 +37,18 @@ $arguments = @((& $quote $elf), '--disc', (& $quote $disc), '--memcard', (& $quo
 "mode=$Mode`nPS2_TIME=300,150`nPS2_IOP_LOAD=1`nPS2_GPU_WGPU_TIME=100`nPS2_HITCH_LOG=100`nPS2_PROFILE_FROM=300`nPS2_PROFILE_TO=450`nPS2_EE_LIVE_BG=0`nPS2_EE_LIVE_JOBS=2`nPS2_VU_LIVE=0`nPS2_PAD_LOG=0`nbackend=vulkan`ncache=$cache`nrunner=$exe`nrunner_sha256=$((Get-FileHash -Algorithm SHA256 -LiteralPath $exe).Hash)" | Set-Content -LiteralPath (Join-Path $run 'config.txt')
 $p = Start-Process -FilePath $exe -ArgumentList $arguments -WorkingDirectory $run -WindowStyle Normal -RedirectStandardOutput (Join-Path $run 'stdout.log') -RedirectStandardError (Join-Path $run 'stderr.log') -PassThru
 $handle = $p.Handle
-if (-not $p.WaitForExit(180000)) { Stop-Process -Id $p.Id; 'timeout' | Set-Content (Join-Path $run 'outcome.txt'); throw "Profiling timed out: $run" }
+$clock = [Diagnostics.Stopwatch]::StartNew()
+$peakSampledBytes = 0L
+while (-not $p.WaitForExit(1000)) {
+    $p.Refresh()
+    $peakSampledBytes = [Math]::Max($peakSampledBytes, $p.WorkingSet64)
+    if ($clock.Elapsed.TotalSeconds -gt 180) {
+        Stop-Process -Id $p.Id
+        'timeout' | Set-Content (Join-Path $run 'outcome.txt')
+        throw "Profiling timed out: $run"
+    }
+}
+"peak_sampled_runner_working_set_bytes=$peakSampledBytes`nsampling_interval_seconds=1" | Set-Content (Join-Path $run 'memory.txt')
 $log = Get-Content -LiteralPath (Join-Path $run 'stderr.log') -Raw
 if ($p.ExitCode -ne 0 -or $log -notmatch 'stopped after 500 frames.*frame limit reached') { throw "Profiling did not reach the frame limit; inspect $run" }
 "exit=$($p.ExitCode)`noutcome=frame_limit" | Set-Content (Join-Path $run 'outcome.txt')

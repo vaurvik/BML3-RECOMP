@@ -64,3 +64,9 @@ bash tools/interactive/test-deadzone.sh /home/vaurvik/bml3-native-boot/framework
 ```
 
 Linux desktop can use the same SDL2 input design, but a windowed Linux playtest has not been validated here. ARM64 builds require an appropriate compiler, compatible wgpu backend and native dependencies; the x86-64 generated binary and cached DLLs cannot simply be reused. R36S hardware, its exact firmware, SDL2 availability, controller device mappings, graphics drivers, performance and memory have not been checked; no handheld compatibility is claimed.
+
+## Experimental broader AOT build
+
+For a local test, double-click [Play Bomberman AOT.cmd](../Play%20Bomberman%20AOT.cmd). The new runner compiles more observed game code ahead of time and keeps live EE and VU translation as fallback. It has passed bounded startup and ship-checkpoint comparisons, but has not been validated through the full game or a physical input session; see [AOT analysis](AOT_COMPILATION.md). The ordinary `Play Bomberman.cmd` still starts the previous runner.
+
+The experimental launcher creates `extracted/interactive/playtest/card-aot.ps2` by copying the current `card.ps2` only on its first launch, and it uses separate `ee-live-aot` and `vu-live-aot` caches initialized from completed files in the normal caches. Subsequent saves in the two versions are separate. It does not overwrite existing experimental files. To recreate the ignored executable, see the build instructions in the AOT analysis; copying the newly built executable and SDL2 DLL to `extracted/interactive/aot-observed-197/` is a separate local step.

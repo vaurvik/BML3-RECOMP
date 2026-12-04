@@ -5,7 +5,8 @@ param(
     [string]$EeSeed = '',
     [switch]$ColdEe,
     [int]$EndFrame = 0,
-    [switch]$VuCheck
+    [switch]$VuCheck,
+    [string]$Runner = ''
 )
 $ErrorActionPreference = 'Stop'
 $project = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
@@ -43,7 +44,7 @@ if ($EndFrame -gt 0) { $end = $EndFrame }
 $env:PS2_TIME = "$from,150"
 $env:PS2_PROFILE_FROM = [string]$from
 $env:PS2_PROFILE_TO = [string]($from + 150)
-$exe = Join-Path $private 'runtime-patched\ps2run.exe'
+$exe = if ($Runner) { (Resolve-Path -LiteralPath $Runner).Path } else { Join-Path $private 'runtime-patched\ps2run.exe' }
 $elf = Join-Path $project 'extracted\filesystem\SLPM_626.43'
 $disc = Join-Path $project 'extracted\disc-view.iso'
 $quote = { param($s) '"' + $s.Replace('"', '\"') + '"' }
@@ -55,10 +56,21 @@ if ($Scene -eq 'Menu') {
     $arguments += @('--load-state', (& $quote $state), '--frames-dir', (& $quote (Join-Path $run 'frames')), '--frame-at', [string]$from)
     New-Item -ItemType Directory -Path (Join-Path $run 'frames') | Out-Null
 }
-"scene=$Scene`nvu_live=$VuLive`nvu_check=$VuCheck`nvu_seed=$VuSeed`nee_seed=$EeSeed`ncold_ee=$ColdEe`nframes=$from-$($from+150)`nend_frame=$end`nPS2_IOP_LOAD=1`nPS2_GPU_WGPU_TIME=50`nPS2_PROFILE_FROM=$from`nPS2_PROFILE_TO=$($from+150)`nbackend=vulkan" | Set-Content (Join-Path $run 'config.txt')
+"scene=$Scene`nvu_live=$VuLive`nvu_check=$VuCheck`nvu_seed=$VuSeed`nee_seed=$EeSeed`ncold_ee=$ColdEe`nframes=$from-$($from+150)`nend_frame=$end`nPS2_IOP_LOAD=1`nPS2_GPU_WGPU_TIME=50`nPS2_PROFILE_FROM=$from`nPS2_PROFILE_TO=$($from+150)`nbackend=vulkan`nrunner=$exe`nrunner_sha256=$((Get-FileHash -Algorithm SHA256 -LiteralPath $exe).Hash)" | Set-Content (Join-Path $run 'config.txt')
 $p = Start-Process -FilePath $exe -ArgumentList $arguments -WorkingDirectory $run -WindowStyle Normal -RedirectStandardOutput (Join-Path $run 'stdout.log') -RedirectStandardError (Join-Path $run 'stderr.log') -PassThru
 $handle = $p.Handle
-if (-not $p.WaitForExit(240000)) { Stop-Process -Id $p.Id; 'timeout' | Set-Content (Join-Path $run 'outcome.txt'); throw "Profile timed out: $run" }
+$clock = [Diagnostics.Stopwatch]::StartNew()
+$peakSampledBytes = 0L
+while (-not $p.WaitForExit(1000)) {
+    $p.Refresh()
+    $peakSampledBytes = [Math]::Max($peakSampledBytes, $p.WorkingSet64)
+    if ($clock.Elapsed.TotalSeconds -gt 240) {
+        Stop-Process -Id $p.Id
+        'timeout' | Set-Content (Join-Path $run 'outcome.txt')
+        throw "Profile timed out: $run"
+    }
+}
+"peak_sampled_runner_working_set_bytes=$peakSampledBytes`nsampling_interval_seconds=1" | Set-Content (Join-Path $run 'memory.txt')
 $log = Get-Content (Join-Path $run 'stderr.log') -Raw
 if ($p.ExitCode -ne 0 -or $log -notmatch "stopped after $end frames.*frame limit reached") { throw "Profile did not reach frame limit: $run" }
 "exit=$($p.ExitCode)`noutcome=frame_limit" | Set-Content (Join-Path $run 'outcome.txt')
