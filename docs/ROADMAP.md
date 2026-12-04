@@ -23,3 +23,5 @@ The user has prioritized a windowed manual-playtesting launcher and cross-platfo
 Current priority: reduce first-visit compilation stalls through evidence-backed precompilation and cache reuse. TASK-034 tested an isolated seeded Windows build; it is not yet validated on the later scene or installed. TASK-031 remains paused, and TASK-024 and the candidate at `0x0011d8d8` remain pending.
 
 Current prioritized path: validate the optional broad AOT build and investigate safe runtime guards and reproducible overlay/VU capture before making it the default; unknown code retains live fallback. TASK-031 remains paused; TASK-024 and `0x0011d8d8` remain pending.
+
+The user considers the successful manual AOT playtest an Alpha 1.0.0 candidate. Preserve this milestone on `main` and continue development on `dev`; verify broader gameplay, controller behavior, modified-code guards and independent reference accuracy before claiming full compatibility.

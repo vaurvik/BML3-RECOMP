@@ -20,3 +20,6 @@ A deterministic collector qualified 197 distinct successful runtime main-program
 
 ## Restrictions
 No game-specific skips, exhaustive blind instruction scanning, speculative asset prefetch, unauthorized game-derived redistribution, or default-runner replacement. Original media remains immutable. TASK-024 and the paused TASK-031 are preserved.
+
+## User playtest feedback
+The user reports that AOT mode is running perfectly and considers it a candidate for Alpha 1.0.0. The report is qualitative; it does not by itself verify every scene, physical control, or modified-code case.
