@@ -84,3 +84,33 @@ xvfb-run -a python3 tools/validation/play_reference.py \
 ```
 
 The script requests screenshots at 10, 25 and 40 seconds, terminates the emulator after capture, uses isolated config/data directories, and records the disc hash. A second run uses `--seconds 60 100 140`; at 140 seconds it shows the initial save-data question. These unsynchronized captures cannot identify the earliest fidelity divergence. The earliest confirmed native-only stop remains the default build's missing-code stop; enabling live translation bypasses it.
+
+## Entering Bomberman Land (TASK-030)
+
+The framework remained at `157e1781de61c1b338986a8f6350024838c048f1`. All experiments used separate fresh virtual cards, the existing persistent live-translation cache, the same ISO, llvmpipe Vulkan and the previous startup sequence. They were bounded by wall-clock time and captured frames every 60 frames. The no-input control means **no further input after entering the Top Menu**, not no startup input at all.
+
+| Private run directory | Post-startup input | Observed outcome |
+| --- | --- | --- |
+| `frames-2600-livecapture` | None after Top Menu | Exit 0, frame limit. The first Top Menu option remained selected. Frame 1,260 was pixel-identical to the previous frame-1,260 baseline. |
+| `frames-3000-livecapture` | Circle at 1,350 | Exit 0, frame limit. Frame 1,320 was pixel-identical to the control; at frame 1,380 the menu was transitioning; by frame 1,440 the Bomberman Land submenu offered start from the beginning and continue. |
+| `frames-3200-livecapture` | Circle at 1,350 and 1,650 | The second press chose start from the beginning. A loading image led to a new ocean-and-ship scene; the 360-second limit ended the process with status 124 before the requested frame limit. Many previously untranslated EE entries were compiled and loaded while the game waited. This is a timed-out run, not a completed 3,200-frame test. |
+| `frames-3400-livecapture` | Same two Circle presses | With the cache warmed by the prior run, exit 0 and frame limit reached at 3,400 frames and 16,712,663,098 EE cycles. The ship cinematic progressed to characters on deck and a Japanese dialogue visible by sampled frame 3,300. |
+| `frames-3700-livecapture` | Same two Circle presses, plus Circle at 3,350 | Exit 0, frame limit at 3,700. The first shipboard dialogue was dismissed, the scene continued, and another dialogue appeared by sampled frame 3,660. The 3,400-frame run provides the no-input dialogue control. |
+
+Commands, from the project root in Ubuntu; each requires a new run directory and the previously created live cache:
+
+```sh
+bash tools/validation/native_boot.sh run 2600 240 livecapture --press 480:circle:15 --press 560:circle:15 --press 675:up:12 --press 710:circle:15 --press 1050:start:15 --trace-io
+bash tools/validation/native_boot.sh run 3000 300 livecapture --press 480:circle:15 --press 560:circle:15 --press 675:up:12 --press 710:circle:15 --press 1050:start:15 --press 1350:circle:12 --trace-io
+bash tools/validation/native_boot.sh run 3200 360 livecapture --press 480:circle:15 --press 560:circle:15 --press 675:up:12 --press 710:circle:15 --press 1050:start:15 --press 1350:circle:12 --press 1650:circle:12 --trace-io
+bash tools/validation/native_boot.sh run 3400 360 livecapture --press 480:circle:15 --press 560:circle:15 --press 675:up:12 --press 710:circle:15 --press 1050:start:15 --press 1350:circle:12 --press 1650:circle:12 --trace-io
+bash tools/validation/native_boot.sh run 3700 300 livecapture --press 480:circle:15 --press 560:circle:15 --press 675:up:12 --press 710:circle:15 --press 1050:start:15 --press 1350:circle:12 --press 1650:circle:12 --press 3350:circle:12 --trace-io
+```
+
+The extra scene and its ship, water, sky and characters are visually observed assets; the available trace does not identify their individual source files or establish when each was read. The trace logged disc archive searches during startup, but those same paths were also present in the menu control. Circle visibly triggered both menu transitions and dismissed the first shipboard dialogue relative to the no-input control. This confirms scripted input into the scene, not physical-controller operation or gameplay movement. The observed scene is cinematic/dialogue, not yet a proven interactive game state.
+
+As a bounded regression check, PPM SHA-256 comparisons matched before each changed input (frame 1,320 for the Top Menu selection, frame 3,300 for the dialogue), and differed afterward (frames 1,440 and 3,360 respectively). The actual hash pairs are saved in `runs/frames-3700-livecapture/checkpoint-comparison.txt`; the semantic interpretation also depends on visual inspection, not hashes alone. No source fix was made.
+
+The completed 3,400-frame run reported active EE syscalls, IOP and SIF RPC calls, DMA starts on channels 1, 3, 4, 8 and 9, VIF1 commands and 5,579,408 VU1 program starts, GIF path 1 and 2 packets, 8,063,934 GS primitives and 18,910 GPU submissions. These are runtime counters, not independent correctness measurements; VIF0 and VU0 execution remain unconfirmed. The card reported one page read and no writes. A newly encountered untranslated PC was `0x001925C0` at frame 3,187; on-demand translation resumed. The earlier 3,200-frame attempt recorded many further misses and successful switches before its timeout. No fatal stop was identified in the completed run; slow, repeated compilation is an observed runtime limitation, not a confirmed game defect.
+
+An exploratory Play! run (`reference-play/mode-input-1`) also reached the title screen after a combination of timed and manual X11 key events. Its `config.txt`, `run.log`, `manual-input.log` and captures preserve that attempt. The short timed key events initially targeted the parent window, while later held keys targeted the child window; no comparable Bomberman Land submenu or ship checkpoint was captured before the 350-second session ended. The key-driving prototype was not retained as a validated project script, and this mixed manual experiment is not an automated reproduction. The independently observed title is a qualitative checkpoint only: no mode, visual-fidelity or timing match is established.
