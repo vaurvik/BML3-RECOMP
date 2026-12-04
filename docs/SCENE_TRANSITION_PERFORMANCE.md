@@ -42,6 +42,8 @@ With a fresh VU cache but the same warm EE seed, the first 150-frame ship interv
 
 For this checkpoint, disabling VU live compilation was the dominant measured sustained bottleneck, while cold EE compilation caused separate long transition stalls. The launcher now re-enables the upstream VU compiler, retains a Windows VU cache, and seeds a missing cache from the tested private copy. Both EE and VU caches are reused without overwriting existing ones. New code may still compile on first encounter. This fixes the earlier launcher setting; it does not skip rendering, audio, synchronization or guest timing. Manual verification of the complete cutscene is still needed.
 
+During the ongoing updated manual session (`playtest/launcher-logs/20261203_221134_8ee2c0de.stderr.log`), the title bar was observed near 60 FPS, but the log also showed new EE entries at frames 6,634, 7,162, 7,960 and 8,990. Recent logged translation waits were roughly 2–3 seconds and were followed by audio queue-dry messages. At one inspection, all eight observed misses were distinct addresses, with 19.2 seconds of reported waits in total; this does not establish what happens on a later replay. The user confirmed that the result is much better, with occasional pauses of roughly 0–5 seconds before scenes and recovery to around 60 FPS. The session had not ended at inspection, so no final audio or complete-scene result is available. The warmed checkpoint improvement does not eliminate first-visit stalls elsewhere.
+
 ## Reproduce
 
 The commands create new isolated caches and logs; `Warm` copies the existing `playtest/ee-live` cache without modifying it. Both launch a short visible 500-frame window; do not interact with it.
