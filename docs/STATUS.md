@@ -27,3 +27,5 @@ Updated: 2026-12-03.
 - Alpha 1.0.0 candidate: the user reports the AOT mode is running perfectly in their manual playtest. This is qualitative feedback, not a full-game compatibility or independent accuracy certification. The reproducible source milestone is committed; local game-derived builds and assets are excluded from Git. Continue development on `dev`.
 
 - [TASK-036](tasks/TASK-036.md): added a Windows AOT installation guide and verified the disc conversion, executable extraction, and a separate WSL build and 500-frame Windows run. The build reused locally available dependencies; fresh downloads were not retested.
+
+- [TASK-037](tasks/TASK-037.md): identified a Shift-JIS-compatible `MSG.MGC` message table with duplicate keys, and inspected separate menu and font candidates. A bounded AOT submenu probe observed no reads of the message-file sector range through the instrumented disc API. No game text path, English rendering or language selector is yet validated; see [localization architecture](LOCALIZATION_ARCHITECTURE.md).

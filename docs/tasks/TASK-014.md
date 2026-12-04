@@ -1,7 +1,7 @@
 # TASK-014: Investigate text and localization
 
 ## Status
-Pending
+Initial bounded resource investigation completed in [TASK-037](TASK-037.md); the rendering path and localization implementation remain pending.
 
 ## Objective
 Investigate text and localization.
