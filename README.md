@@ -9,3 +9,7 @@ This repository contains an experimental native recompilation project. Original 
 <!-- Original local placeholder:
 ECHO is on.
 -->
+
+## License
+
+This project is available under the [MIT License](LICENSE). Original game files, the separately obtained English translation patch, third-party dependencies, fonts, and other third-party materials are subject to their respective rights and licenses.
