@@ -13,7 +13,7 @@ Current phase: **Phase 2 executable analysis**, with a user-prioritized bounded 
 | 6 Runtime | [011](tasks/TASK-011.md) plan first slice | Strategy | Testable implementation tasks |
 | 7 Playable | [012](tasks/TASK-012.md) define milestone; [030](tasks/TASK-030.md) menu-to-scene transition; [031](tasks/TASK-031.md) ship dialogue and gameplay transition (paused); [032](tasks/TASK-032.md) interactive Windows; [033](tasks/TASK-033.md) early transition stalls; [034](tasks/TASK-034.md) first-visit compilation; [035](tasks/TASK-035.md) broad AOT discovery and validation | Runtime slice | Observable milestone and dependencies |
 | 8 Gameplay | [013](tasks/TASK-013.md) plan compatibility slice | First playable | Differential validation plan |
-| 9 Localization | [014](tasks/TASK-014.md) examine text | Resource evidence | Evidence-backed text and localization plan |
+| 9 Localization | [014](tasks/TASK-014.md) examine text; [037](tasks/TASK-037.md) inspect candidate resources; [038](tasks/TASK-038.md) trace a visible description and isolated English proof | Resource evidence | Reusable resource-level localization, fallback, layout and bounded language comparison |
 | 10 Handheld | [015](tasks/TASK-015.md) plan measurements | First playable | Target-specific measurable plan |
 
 Later-phase tasks are provisional planning gates; split them as evidence permits. Blockers: REA Windows Ghidra does not admit ELF; standalone R5900 Ghidra is configured, but its rom0 import conflict and instruction coverage require assessment. ISO 9660 and 32-bit little-endian MIPS ELF are identified; CPU extensions and engine remain unknown. TASK-009 was undertaken ahead of phase 3 because it depends only on the completed filesystem inventory and executable tooling is blocked. TASK-017 completed a bounded analysis of that candidate. Current priority is manual validation of the interactive build and cutscene performance; [TASK-029](tasks/TASK-029.md), [TASK-024](tasks/TASK-024.md) and `0x0011d8d8` remain pending.
@@ -25,3 +25,15 @@ Current priority: reduce first-visit compilation stalls through evidence-backed 
 Current prioritized path: validate the optional broad AOT build and investigate safe runtime guards and reproducible overlay/VU capture before making it the default; unknown code retains live fallback. TASK-031 remains paused; TASK-024 and `0x0011d8d8` remain pending.
 
 The user considers the successful manual AOT playtest an Alpha 1.0.0 candidate. Preserve this milestone on `main` and continue development on `dev`; verify broader gameplay, controller behavior, modified-code guards and independent reference accuracy before claiming full compatibility.
+
+Windows installation instructions are tracked in [TASK-036](tasks/TASK-036.md) and [INSTALL.md](../INSTALL.md).
+
+The earlier localization priority was to trace an on-screen label or a bounded consumer of `MSG.MGC`. Preserve the existing AOT launcher and Japanese behavior; the F1 language choice remains pending until a reusable translation path works.
+
+A submenu description is now traced to a glyph-index resource and an isolated diagnostic build renders a short English replacement. The next priority is a stable, reversible resource-level implementation with Japanese fallback and layout checks; the frame-specific diagnostic is not a product hook. The F1 choice and the separate `MSG.MGC` reader remain pending.
+
+Current localization priority: [TASK-039](tasks/TASK-039.md) evaluates the existing English patch before further independent resource work. Test its modified ELF and overlays only in a separate AOT build, verify asset permissions, and resolve cross-language save-state behavior before exposing an F1 switch. Preserve TASK-024 and the existing `main` milestone.
+
+[TASK-040](tasks/TASK-040.md) demonstrates a separate English AOT boot/menu variant. Next assess English-specific AOT coverage, secondary-program startup, actual overlay execution and language-bound state compatibility before considering a restart-based selector; retain independent permissions and asset requirements for each language.
+
+The initial English lag was traced to synchronous EE compilation and materially reduced on the bounded startup/menu path by generating a broader patched-ELF AOT build. Continue measuring later English scenes, VU caches and secondary executables without reusing Japanese compiled cache binaries.

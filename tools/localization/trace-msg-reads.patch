@@ -1,0 +1,9 @@
+diff --git a/runtime/src/disc.cpp b/runtime/src/disc.cpp
+index 8820cf7..61da5d7 100644
+--- a/runtime/src/disc.cpp
++++ b/runtime/src/disc.cpp
+@@ -182,2 +182,4 @@ bool read(std::uint32_t sector, std::uint32_t count, void *out) {
+     if (!g_reader) return false;
++    if (count && sector <= 16u && static_cast<std::uint64_t>(sector) + count > 16u) std::fprintf(stderr, "[text-probe-control] read overlaps ISO descriptor: sector %u count %u\n", sector, count);
++    if (count && sector <= 285435u && static_cast<std::uint64_t>(sector) + count > 285430u) std::fprintf(stderr, "[text-probe] read overlaps MSG.MGC: sector %u count %u\n", sector, count);
+     const cost::Timer time_it(cost::kDisc);
